@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Eris Mustafa — CV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --ink: #11131a; --muted: #5a6072; --line: #e3e6ee; --accent: #3d5fe0; --side: #f4f6fb; }
+  html, body { width: 210mm; }
+  body { font-family: Inter, system-ui, sans-serif; font-size: 9.1pt; line-height: 1.45; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; height: 297mm; display: grid; grid-template-columns: 64mm 1fr; overflow: hidden; }
+
+  aside { background: var(--side); padding: 16mm 8mm 14mm 11mm; border-right: 1px solid var(--line); }
+  main { padding: 14mm 13mm 10mm 11mm; }
+
+  h1 { font-family: 'Space Grotesk', sans-serif; font-size: 25pt; line-height: 1.02; letter-spacing: -.02em; font-weight: 700; }
+  .role { margin-top: 3mm; color: var(--accent); font-weight: 600; font-size: 9.6pt; }
+  h2 { font-family: 'Space Grotesk', sans-serif; font-size: 8.4pt; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 0 0 2.6mm; padding-bottom: 1.4mm; border-bottom: 1px solid var(--line); }
+  section { margin-bottom: 5.2mm; }
+  aside section { margin-top: 8mm; margin-bottom: 0; }
+
+  .contact li { list-style: none; margin-bottom: 2.4mm; }
+  .contact span { display: block; font-size: 7.4pt; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .contact a { color: var(--ink); text-decoration: none; word-break: break-word; }
+
+  .skills h3 { font-size: 8.2pt; font-weight: 600; margin: 2.6mm 0 1.2mm; }
+  .skills h3:first-of-type { margin-top: 0; }
+  .tags { display: flex; flex-wrap: wrap; gap: 1.3mm; }
+  .tag { background: #fff; border: 1px solid var(--line); border-radius: 99px; padding: .5mm 2.2mm; font-size: 7.9pt; }
+
+  .facts li { list-style: none; margin-bottom: 1.6mm; }
+  .facts b { font-weight: 600; }
+
+  .summary { color: #2a2f3d; }
+
+  .item { margin-bottom: 3.2mm; }
+  .item:last-child { margin-bottom: 0; }
+  .item__head { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+  .item h3 { font-size: 10.2pt; font-weight: 600; }
+  .item .when { font-size: 8.2pt; color: var(--muted); white-space: nowrap; }
+  .item .where { color: var(--muted); font-size: 8.6pt; margin-top: .3mm; }
+  .item p { margin-top: 1mm; }
+  .item ul { margin: 1.2mm 0 0 4mm; }
+  .item li { margin-bottom: .7mm; }
+  .stack { margin-top: 1.2mm; font-size: 8.2pt; color: var(--muted); }
+  .stack b { color: var(--ink); font-weight: 600; }
+  .note { font-size: 8pt; color: var(--muted); margin-top: 2mm; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="page">
+  <aside>
+    <h1>Eris<br>Mustafa</h1>
+    <p class="role">Web Developer · Computer Science &amp; Engineering student</p>
+
+    <section>
+      <h2>Contact</h2>
+      <ul class="contact">
+        <li><span>Email</span><a href="mailto:erismustaffa@gmail.com">erismustaffa@gmail.com</a></li>
+        <li><span>Phone</span><a href="tel:+38344380789">+383 44 380 789</a></li>
+        <li><span>Portfolio</span><a href="https://erimustafa.github.io">erimustafa.github.io</a></li>
+        <li><span>Location</span>Kosovo</li>
+      </ul>
+    </section>
+
+    <section class="skills">
+      <h2>Skills</h2>
+      <h3>Frontend</h3>
+      <div class="tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">Responsive design</span></div>
+      <h3>Backend</h3>
+      <div class="tags"><span class="tag">PHP</span><span class="tag">Python</span><span class="tag">Java</span><span class="tag">Node.js</span></div>
+      <h3>Databases</h3>
+      <div class="tags"><span class="tag">MySQL</span><span class="tag">SQLite</span></div>
+      <h3>Used in projects</h3>
+      <div class="tags"><span class="tag">WebGL / GLSL</span><span class="tag">Next.js</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Three.js</span><span class="tag">GSAP</span><span class="tag">Tailwind CSS</span></div>
+      <h3>Tools</h3>
+      <div class="tags"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">VS Code</span><span class="tag">Cursor</span></div>
+    </section>
+
+    <section>
+      <h2>Details</h2>
+      <ul class="facts">
+        <li><b>Born:</b> 2006</li>
+        <li><b>Based in:</b> Kosovo</li>
+        <li><b>Focus:</b> Web development</li>
+      </ul>
+    </section>
+  </aside>
+
+  <main>
+    <section>
+      <h2>Profile</h2>
+      <p class="summary">Computer Science and Engineering student from Kosovo, passionate about web development and building meaningful digital experiences. Certified in Front-End, Back-End and Full Stack Web Development, and focused on turning ideas into functional, modern and user-friendly applications through real projects.</p>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <div class="item">
+        <div class="item__head"><h3>Bachelor in Computer Science and Engineering</h3><span class="when">2025 – Present</span></div>
+        <p class="where">UBT — University for Business and Technology, Kosovo</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Certifications</h2>
+      <div class="item">
+        <div class="item__head"><h3>Front-End and Back-End Development</h3></div>
+        <p class="where">Digital School of Kosova</p>
+        <p>Completed training in Front-End and Back-End Development and received certification in both.</p>
+      </div>
+      <div class="item">
+        <div class="item__head"><h3>Full Stack Web Developer</h3></div>
+        <p class="where">Për Programera</p>
+        <p>Completed the Full Stack Web Developer course and received the Full Stack Web Developer certification.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Projects</h2>
+      <div class="item">
+        <div class="item__head"><h3>Venus Hotel — hotel website, booking engine &amp; admin dashboard</h3></div>
+        <ul>
+          <li>Booking engine with live availability per room type and night, price overrides and atomic reservations that prevent double bookings.</li>
+          <li>Staff dashboard: arrivals and departures, reservation workflow, rates calendar, rooms editor, CSV export and staff roles.</li>
+          <li>Real-time WebGL opening scene in a single fragment shader; scrypt hashing, CSRF tokens, strict CSP, rate limiting and parameterised SQL.</li>
+        </ul>
+        <p class="stack"><b>Stack:</b> Node.js (no npm dependencies), SQLite, JavaScript, WebGL / GLSL, HTML5, CSS3</p>
+      </div>
+      <div class="item">
+        <div class="item__head"><h3>STATEX Real Estate — property platform with 3D experiences</h3></div>
+        <ul>
+          <li>Bilingual (Albanian / English) property search across 193 imported listings with filters, grid, list and map views.</li>
+          <li>Custom WebGL2 renderer written from scratch: interactive 3D building with lifting floors and a floor-plan viewer — no 3D library.</li>
+          <li>Role-based admin dashboard for listings, photos, leads (CSV export), site content, news and users.</li>
+        </ul>
+        <p class="stack"><b>Stack:</b> Node.js, SQLite, JavaScript, WebGL2, HTML5, CSS3, OpenStreetMap</p>
+      </div>
+      <div class="item">
+        <div class="item__head"><h3>WebRKS — web studio website with a real-time 3D intro</h3></div>
+        <ul>
+          <li>3D logo built in Three.js / React Three Fiber and animated with GSAP, with a lighter mode on phones and a static fallback.</li>
+          <li>Scroll-driven animation (GSAP ScrollTrigger, Framer Motion, Lenis) that respects reduced-motion settings.</li>
+          <li>Contact form API with client and server validation, honeypot, rate limiting and email delivery.</li>
+        </ul>
+        <p class="stack"><b>Stack:</b> Next.js, React, TypeScript, Tailwind CSS, Three.js, GSAP, Framer Motion</p>
+      </div>
+      <p class="note">Live demos of all three projects: <a href="https://erimustafa.github.io/#projects">erimustafa.github.io</a></p>
+    </section>
+  </main>
+</div>
+</body>
+</html>

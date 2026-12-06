@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>STATEX 3D viewers — demo · Eris Mustafa portfolio</title>
+<meta name="description" content="Standalone demo of the interactive building and floor-plan viewers from the STATEX Real Estate website.">
+<meta name="robots" content="noindex">
+
+<meta name="theme-color" content="#1b1b1d">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,300..800&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script src="js/boot.js"></script>
+
+<style>.demo-bar{background:#141414;color:#eee;font:14px/1.5 Archivo,system-ui,sans-serif;padding:14px 0}.demo-bar .wrap{display:flex;gap:20px;align-items:center;flex-wrap:wrap}.demo-bar img{height:26px;width:auto;max-width:none}.phead{padding:2.2rem 0 2rem!important}.phead .h-display{font-size:clamp(2rem,4vw,2.8rem)!important}.demo-bar p{flex:1;min-width:240px;margin:0;opacity:.8}.demo-bar a{color:#fff;border:1px solid #fff4;padding:8px 14px;text-decoration:none;white-space:nowrap}.demo-bar a:hover{background:#fff;color:#111}</style>
+</head>
+<body class="" data-lang="en" data-v="/a/66b248a07b">
+<header class="demo-bar"><div class="wrap"><img src="img/logo-light.png" alt="STATEX" height="26"><p>Static demo of the 3D viewers from the STATEX website, built by Eris Mustafa. Listings, search and admin need the Node.js server and are not part of this demo.</p><a href="../../#projects" target="_top">&larr; Back to portfolio</a></div></header>
+<main id="main"><section class="phead"><div class="wrap"><h1 class="h-display">3D experiences</h1><p class="phead-lead">Explore buildings and floor plans right in the browser. No downloads, and it works on a phone.</p><p class="demo-banner"><svg class="i " viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3ZM4 7.5 12 12l8-4.5M12 12v9"/></svg>These are demonstration models that show the technology. They do not represent specific Statex properties.</p></div></section>
+<section class="sec sec-first dark xp"><div class="wrap">
+  <div class="xp-head"><div><h2 class="h-sec">Interactive building</h2><p class="lead">Pick a floor to isolate it. Rotate and zoom the building freely.</p></div><p class="demo-flag">Demonstration model</p></div>
+  <div class="xp-grid">
+    <div class="gl-stage gl-stage-xl" data-building-viewer>
+      <canvas data-gl="building" aria-label="Interactive building"></canvas>
+      <div class="gl-label" data-gl-label hidden></div>
+      <p class="gl-help">Drag: rotate · Wheel / pinch: zoom · Click: select</p>
+    </div>
+    <div class="xp-panel">
+      <h3>Floor</h3>
+      <div class="floor-list" data-floors data-all="All floors" data-ground="Ground floor" data-floor="Floor"></div>
+      <button class="btn btn-line btn-sm" type="button" data-gl-reset><svg class="i " viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.500-5.800M4 4v4.500h4.500"/></svg>Reset view</button>
+    </div>
+  </div>
+</div></section>
+<section class="sec xp"><div class="wrap">
+  <div class="xp-head"><div><h2 class="h-sec">3D floor plans</h2><p class="lead">Click a room for its name and dimensions. Switch between apartment types and floors.</p></div><p class="demo-flag">Demonstration model</p></div>
+  <div class="xp-grid">
+    <div class="gl-stage gl-stage-xl gl-stage-light" data-plan-viewer data-demo="one" data-full>
+      <canvas data-gl="plan" aria-label="3D floor plans"></canvas>
+      <div class="gl-label" data-gl-label hidden></div>
+      <p class="gl-help">Drag: rotate · Wheel / pinch: zoom · Click: select</p>
+      <p class="gl-fallback" hidden>Your browser does not support the 3D view. Showing the 2D plan instead.</p>
+    </div>
+    <div class="xp-panel">
+      <h3>Apartment type</h3>
+      <div class="opt-list" data-configs></div>
+      <div data-levels-wrap hidden><h3>Level</h3><div class="opt-list opt-row" data-levels></div></div>
+      <div class="toggles">
+        <label class="fcheck"><input type="checkbox" data-toggle="furniture" checked><span>Furniture</span></label>
+        <label class="fcheck"><input type="checkbox" data-toggle="walls" checked><span>Walls</span></label>
+      </div>
+      <div class="opt-list opt-row"><button type="button" data-view="3d" aria-pressed="true">3D view</button><button type="button" data-view="top" aria-pressed="false">Top view</button></div>
+      <div class="room-info" data-room-info data-empty="Select a room" data-total="Total area"><p class="muted">Select a room</p></div>
+      <h3>Rooms</h3><ul class="room-list" data-room-list></ul>
+    </div>
+  </div>
+</div></section>
+</main>
+<script type="module" src="js/gl/scenes.js"></script>
+</body>
+</html>

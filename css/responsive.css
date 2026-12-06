@@ -1,0 +1,142 @@
+/* ==========================================================================
+   responsive.css — layout changes per screen size
+   Desktop first: 1180 (small laptop) · 1024 (tablet landscape) ·
+   860 (tablet / mobile nav) · 640 (phone) · 400 (small phone)
+   ========================================================================== */
+
+/* ---------- Small laptops ---------- */
+@media (max-width: 1180px) {
+  .skills__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .nav__link { padding-inline: .65rem; }
+  .nav__link::after { left: .65rem; right: .65rem; }
+}
+
+/* ---------- Tablet landscape ---------- */
+@media (max-width: 1024px) {
+  .hero__inner { grid-template-columns: minmax(0, 1fr); }
+  .hero__visual { max-width: 560px; width: 100%; margin-top: 1.5rem; }
+
+  .section__head--split { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .about__grid { grid-template-columns: minmax(0, 1fr); }
+
+  .project, .project--reverse { grid-template-columns: minmax(0, 1fr); }
+  .project--reverse .project__media { order: 0; }
+  .project__media { max-width: 760px; }
+
+  .contact__panel { grid-template-columns: minmax(0, 1fr); }
+  .overview { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- Tablet portrait: mobile navigation ---------- */
+@media (max-width: 860px) {
+  :root { --nav-h: 68px; }
+
+  .nav__toggle { display: inline-block; }
+  .nav__cta { display: none; }
+  .nav__menu {
+    position: fixed; inset: 0; z-index: -1;
+    display: flex; flex-direction: column; justify-content: center; gap: 2rem;
+    padding: calc(var(--nav-h) + 1.5rem) var(--gutter) 2.5rem;
+    background: rgba(7, 8, 11, .96);
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    opacity: 0; visibility: hidden;
+    clip-path: circle(0% at calc(100% - 44px) 34px);
+    transition: clip-path .7s var(--ease-out), opacity .4s var(--ease), visibility .7s;
+  }
+  .nav.is-open .nav__menu { opacity: 1; visibility: visible; clip-path: circle(150% at calc(100% - 44px) 34px); }
+  .nav.is-open { background: transparent; border-bottom-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .nav__links { flex-direction: column; align-items: flex-start; gap: .2rem; }
+  .nav__link { font-family: var(--f-display); font-size: clamp(2rem, 8vw, 2.8rem); font-weight: 600; letter-spacing: -.03em; color: var(--text-2); padding: .3rem 0; }
+  .nav__link::after { left: 0; right: auto; width: 2.5rem; bottom: .15rem; height: 2px; }
+  .nav__links li { opacity: 0; transform: translateY(20px); transition: opacity .5s var(--ease), transform .6s var(--ease-out); }
+  .nav.is-open .nav__links li { opacity: 1; transform: none; }
+  .nav.is-open .nav__links li:nth-child(1) { transition-delay: .12s; }
+  .nav.is-open .nav__links li:nth-child(2) { transition-delay: .17s; }
+  .nav.is-open .nav__links li:nth-child(3) { transition-delay: .22s; }
+  .nav.is-open .nav__links li:nth-child(4) { transition-delay: .27s; }
+  .nav.is-open .nav__links li:nth-child(5) { transition-delay: .32s; }
+  .nav.is-open .nav__links li:nth-child(6) { transition-delay: .37s; }
+  .nav__menu-cta { display: inline-flex; align-self: flex-start; }
+
+  .hero { padding-bottom: 7rem; }
+  .skills__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  /* Timeline becomes single column with the line on the left */
+  .timeline__progress { left: 9px; }
+  .timeline__item { grid-template-columns: minmax(0, 1fr); padding-left: 2.6rem; }
+  .timeline__item:nth-child(odd) .timeline__card,
+  .timeline__item:nth-child(even) .timeline__card { grid-column: 1; }
+  .timeline__node { left: 9px; }
+
+  .footer__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .footer__brand { grid-column: 1 / -1; }
+
+  .modal { width: 100vw; height: 100dvh; border-radius: 0; border: 0; }
+  .demo__frame { min-height: 0; }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 640px) {
+  body { font-size: .98rem; }
+  .nav__name { display: none; }
+
+  .hero { padding-top: calc(var(--nav-h) + 2rem); }
+  .hero__name { font-size: clamp(3rem, 16vw, 4.6rem); }
+  .hero__ctas .btn { flex: 1 1 100%; }
+  .code-card__body { font-size: .74rem; min-height: 290px; padding: 1.1rem; }
+  .float-chip { font-size: .7rem; padding: .45rem .7rem; }
+  .scroll-indicator { display: none; }
+
+  .facts { grid-template-columns: minmax(0, 1fr); }
+  .stats { gap: .8rem; }
+  .stat { padding: 1.2rem 1.1rem; }
+
+  .filters { display: flex; flex-wrap: nowrap; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .filters::-webkit-scrollbar { display: none; }
+  .filter { flex: none; padding: 0 .95rem; }
+
+  .skills__grid { gap: .7rem; }
+  .skill { padding: 1.1rem; gap: .8rem; }
+  .skill__icon { width: 46px; height: 46px; border-radius: 12px; }
+  .skill__icon img { width: 26px; height: 26px; }
+  .skill__desc { display: none; }
+  .skill__name { font-size: .98rem; }
+  .skill__cat { font-size: .62rem; margin: 0; }
+
+  .phone { width: 26%; }
+  .project__actions .btn { flex: 1 1 auto; }
+  .project__actions .btn--text { flex-basis: 100%; }
+
+  .contact__panel { border-radius: 22px; padding: 1.6rem 1.2rem; }
+  .contact__ctas .btn { flex: 1 1 100%; }
+  .contact-item { padding: .85rem; gap: .8rem; }
+  .contact-item__icon { width: 40px; height: 40px; }
+
+  .footer__grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .footer__bottom { flex-direction: column; }
+
+  .modal__head { padding: 1.1rem 1.1rem .8rem; }
+  .modal__tabs { padding: 0 1.1rem; }
+  .panel { padding: 1.1rem; }
+  .gallery__thumb { width: 90px; }
+
+  .to-top { right: 1rem; bottom: 1rem; width: 44px; height: 44px; }
+}
+
+/* ---------- Small phones ---------- */
+@media (max-width: 400px) {
+  .stats { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .stat__label { font-size: .82rem; }
+  .lang__btn { min-width: 34px; }
+}
+
+/* ---------- Touch devices: no hover-only effects ---------- */
+@media (hover: none) {
+  .card::before, .skill::before { display: none; }
+  .skill:hover, .timeline__card:hover, .contact-item:hover { transform: none; }
+}
+
+/* ---------- Large screens ---------- */
+@media (min-width: 1600px) {
+  :root { --container: 1360px; }
+}

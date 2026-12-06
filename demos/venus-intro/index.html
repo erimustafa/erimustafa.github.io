@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" class="intro-on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Venus Hotel opening scene — demo · Eris Mustafa portfolio</title>
+<meta name="description" content="Standalone demo of the real-time WebGL opening scene from the Venus Hotel website.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Forum&family=Jost:wght@300;400&display=swap">
+<link rel="stylesheet" href="css/intro.css">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#0d0709;color:var(--ivory);font-family:var(--f-sans)}
+  button{font:inherit;cursor:pointer}
+  .demo-end{position:fixed;inset:0;display:grid;place-content:center;text-align:center;gap:1.4rem;padding:2rem;background:radial-gradient(ellipse at 50% 40%,#3b0d15 0%,#0d0709 70%);opacity:0;pointer-events:none;transition:opacity .9s ease}
+  .demo-end.show{opacity:1;pointer-events:auto}
+  .demo-end h1{font-family:var(--f-display);font-weight:400;font-size:clamp(2rem,6vw,3.6rem);letter-spacing:.2em;margin:0}
+  .demo-end p{font-family:var(--f-serif);font-style:italic;font-size:1.2rem;max-width:44ch;margin:0 auto;color:rgba(248,244,238,.8)}
+  .demo-end .row{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+  .demo-end a,.demo-end button{border:1px solid rgba(248,244,238,.35);background:none;color:var(--ivory);padding:.85rem 1.4rem;font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;text-decoration:none}
+  .demo-end button{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+  .demo-end a:hover{background:var(--ivory);color:var(--ink)}
+  .demo-end :focus-visible{outline:2px solid var(--gold-2);outline-offset:3px}
+</style>
+</head>
+<body>
+<div class="intro" id="intro" role="presentation">
+  <canvas class="intro__canvas" data-intro-canvas aria-hidden="true"></canvas>
+  <div class="intro__veil" aria-hidden="true"></div>
+  <div class="intro__brand" aria-hidden="true">
+    <div class="intro__emblem"><svg class="emblem emblem--intro" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+<circle cx="24" cy="24" r="22.5" fill="currentColor" class="emblem-disc"/>
+<circle cx="24" cy="24" r="20" fill="none" stroke="#d9b77e" stroke-width=".6" opacity=".8"/>
+<path d="M11 12h7.5l7.2 19.2L33.6 12h3.4L25 37.5h-1.6z" fill="#f7f2ea"/></svg></div>
+    <p class="intro__word"><span style="--i:0">V</span><span style="--i:1">E</span><span style="--i:2">N</span><span style="--i:3">U</span><span style="--i:4">S</span></p>
+    <p class="intro__stars"><span>Hotel</span> ★★★★★</p>
+    <p class="intro__tag">A Luxurious Way of Stay</p>
+  </div>
+  <div class="intro__bar" aria-hidden="true"><span></span></div>
+  <button class="intro__skip" type="button" data-intro-skip>Skip intro <span aria-hidden="true">→</span></button>
+</div>
+<main class="demo-end" id="end" aria-live="polite">
+  <h1>VENUS</h1>
+  <p>Real-time ray-marched colonnade rendered in a single WebGL fragment shader. This is the opening scene of the Venus Hotel website, shown here on its own.</p>
+  <div class="row"><button type="button" id="replay">Replay scene</button><a href="../../#projects" target="_top">Back to portfolio</a></div>
+</main>
+<script>
+  // Demo wrapper: the original intro.js is used unchanged. When it finishes, show the end card.
+  addEventListener('intro:done', function () { setTimeout(function () { document.getElementById('end').classList.add('show'); document.getElementById('replay').focus(); }, 500); });
+  document.getElementById('replay').addEventListener('click', function () { location.reload(); });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { document.documentElement.classList.remove('intro-on'); document.getElementById('end').classList.add('show'); }
+</script>
+<script type="module" src="js/intro.js"></script>
+</body>
+</html>
